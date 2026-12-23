@@ -1,0 +1,13 @@
+
+<article class="card" [class.is-borrowed]="item().status === 'borrowed'">
+  <h3>{{ item().name }}</h3>
+
+  <p>รหัสอุปกรณ์: {{ item().id }}</p>
+  <p>หมวดหมู่: {{ item().category }}</p>
+
+  @if (item().status === 'borrowed') {
+    <p>สถานะ: ถูกยืมแล้ว</p>
+  } @else {
+    <p>สถานะ: พร้อมใช้งาน</p>
+  }
+</article>

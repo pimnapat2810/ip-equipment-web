@@ -1,9 +1,10 @@
 
 import { Component } from '@angular/core';
 import type { Equipment } from '../models/equipment';
+import { EquipmentCard } from '../equipment-card/equipment-card';
 
 @Component({
-  imports: [],
+  imports: [EquipmentCard],
   selector: 'app-equipment-list',
   styleUrl: './equipment-list.css',
   templateUrl: './equipment-list.html',
@@ -24,9 +25,5 @@ export class EquipmentList {
     return this.equipments.filter(
       (item) => item.status === 'available'
     ).length;
-  }
-
-  toggle(item: Equipment): void {
-    item.status = item.status === 'available' ? 'borrowed' : 'available';
   }
 }
