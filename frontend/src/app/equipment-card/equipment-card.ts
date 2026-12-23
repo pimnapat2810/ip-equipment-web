@@ -1,5 +1,5 @@
 
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { Equipment } from '../models/equipment';
 
 @Component({
@@ -11,4 +11,6 @@ import { Equipment } from '../models/equipment';
 })
 export class EquipmentCard {
   item = input.required<Equipment>();
+
+  toggleBorrow = output<number>();
 }

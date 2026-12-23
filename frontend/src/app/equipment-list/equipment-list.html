@@ -5,6 +5,9 @@
 
 <div class="equipment-list">
   @for (item of equipments; track item.id) {
-    <app-equipment-card [item]="item" />
+    <app-equipment-card
+      [item]="item"
+      (toggleBorrow)="toggleBorrow($event)"
+    />
   }
 </div>

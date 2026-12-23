@@ -7,7 +7,13 @@
 
   @if (item().status === 'borrowed') {
     <p>สถานะ: ถูกยืมแล้ว</p>
+    <button (click)="toggleBorrow.emit(item().id)">
+      คืนอุปกรณ์
+    </button>
   } @else {
     <p>สถานะ: พร้อมใช้งาน</p>
+    <button (click)="toggleBorrow.emit(item().id)">
+      ยืมอุปกรณ์
+    </button>
   }
 </article>

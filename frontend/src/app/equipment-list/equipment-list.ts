@@ -26,4 +26,12 @@ export class EquipmentList {
       (item) => item.status === 'available'
     ).length;
   }
+
+  toggleBorrow(id: number): void {
+    const item = this.equipments.find((equipment) => equipment.id === id);
+
+    if (item) {
+      item.status = item.status === 'available' ? 'borrowed' : 'available';
+    }
+  }
 }
