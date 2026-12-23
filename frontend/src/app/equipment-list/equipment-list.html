@@ -1,6 +1,12 @@
 
 <h2>{{ title }}</h2>
 
+<p>
+  วันที่ปัจจุบัน:
+  {{ currentDate | date:'d MMMM' }}
+  พ.ศ. {{ currentYearBE }}
+</p>
+
 <p>อุปกรณ์ที่พร้อมใช้งาน: {{ availableCount }} รายการ</p>
 
 <div class="equipment-list">
@@ -27,7 +33,9 @@
 @if (borrowCart().length > 0) {
   @for (item of borrowCart(); track item.id) {
     <div>
-      <p>{{ item.name }}</p>
+      <p>ชื่ออุปกรณ์: {{ item.name | uppercase }}</p>
+      <p>สถานะ: {{ item.status | statusLabel }}</p>
+
       <button (click)="removeFromCart(item.id)">
         ลบออกจากตะกร้า
       </button>
