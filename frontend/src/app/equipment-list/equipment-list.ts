@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import type { Equipment } from '../models/equipment';
 import { EquipmentCard } from '../equipment-card/equipment-card';
 
@@ -21,17 +21,45 @@ export class EquipmentList {
     { id: 6, name: 'โน้ตบุ๊ก', category: 'คอมพิวเตอร์', status: 'available' },
   ];
 
+  // P3: เก็บรายการอุปกรณ์ในตะกร้าด้วย signal()
+  borrowCart = signal<Equipment[]>([]);
+
+  // P3: คำนวณจำนวนอุปกรณ์ในตะกร้าด้วย computed()
+  cartCount = computed(() => this.borrowCart().length);
+
   get availableCount(): number {
     return this.equipments.filter(
       (item) => item.status === 'available'
     ).length;
   }
 
+  // P2: รับ Event เพื่อเปลี่ยนสถานะอุปกรณ์
   toggleBorrow(id: number): void {
-    const item = this.equipments.find((equipment) => equipment.id === id);
+    const item = this.equipments.find(
+      (equipment) => equipment.id === id
+    );
 
     if (item) {
-      item.status = item.status === 'available' ? 'borrowed' : 'available';
+      item.status =
+        item.status === 'available' ? 'borrowed' : 'available';
     }
+  }
+
+  // P3: เพิ่มอุปกรณ์ลงตะกร้า
+  addToCart(id: number): void {
+    const item = this.equipments.find(
+      (equipment) => equipment.id === id
+    );
+
+    if (item && !this.borrowCart().some((cartItem) => cartItem.id === id)) {
+      this.borrowCart.update((cart) => [...cart, item]);
+    }
+  }
+
+  // P3: ลบอุปกรณ์ออกจากตะกร้า
+  removeFromCart(id: number): void {
+    this.borrowCart.update((cart) =>
+      cart.filter((item) => item.id !== id)
+    );
   }
 }

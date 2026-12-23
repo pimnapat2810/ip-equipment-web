@@ -9,5 +9,30 @@
       [item]="item"
       (toggleBorrow)="toggleBorrow($event)"
     />
+
+    @if (item.status === 'available') {
+      <button (click)="addToCart(item.id)">
+        เพิ่มลงตะกร้ายืม
+      </button>
+    }
   }
 </div>
+
+<hr>
+
+<h2>ตะกร้ายืมอุปกรณ์</h2>
+
+<p>จำนวนอุปกรณ์ในตะกร้า: {{ cartCount() }} รายการ</p>
+
+@if (borrowCart().length > 0) {
+  @for (item of borrowCart(); track item.id) {
+    <div>
+      <p>{{ item.name }}</p>
+      <button (click)="removeFromCart(item.id)">
+        ลบออกจากตะกร้า
+      </button>
+    </div>
+  }
+} @else {
+  <p>ยังไม่มีอุปกรณ์ในตะกร้า</p>
+}
