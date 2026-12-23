@@ -21,5 +21,6 @@
   "homepage": "https://github.com/pimnapat2810/ip-equipment-web#readme",
   "devDependencies": {
     "typescript": "^7.1.2"
-  }
+  },
+  "type": "commonjs"
 }

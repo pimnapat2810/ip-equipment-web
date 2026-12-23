@@ -1,4 +1,5 @@
-    import type { ApiResponse, Equipment } from "./models.js";
+
+import type { ApiResponse, Equipment } from "./models.js";
 
 export class EquipmentService {
     private url: string;
@@ -32,8 +33,4 @@ export class EquipmentService {
             };
         }
     }
-}
-export interface ApiResponse<T> {
-    data: T | null;
-    error: string | null;
 }

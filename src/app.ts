@@ -1,24 +1,6 @@
 
+import { EquipmentService } from "./equipment-service.js";
 import type { Equipment, EquipmentStatus } from "./models.js";
-
-// ---------- Service: ดึงข้อมูลอุปกรณ์ ----------
-class EquipmentService {
-    private url: string;
-
-    constructor(url: string) {
-        this.url = url;
-    }
-
-    async getAll(): Promise<Equipment[]> {
-        const response = await fetch(this.url);
-
-        if (!response.ok) {
-            throw new Error(`โหลดข้อมูลไม่สำเร็จ (HTTP ${response.status})`);
-        }
-
-        return response.json();
-    }
-}
 
 // ---------- ข้อมูลและ element ----------
 const service = new EquipmentService("data/equipment.json");
@@ -33,27 +15,32 @@ const summary = document.querySelector("#summary") as HTMLElement;
 // ---------- โหลดข้อมูล ----------
 function showMessage(text: string, isError = false): void {
     const message = document.createElement("p");
+
     message.className = isError ? "message error" : "message";
     message.textContent = text;
+
     grid.replaceChildren(message);
 }
 
 async function loadEquipments(): Promise<boolean> {
     showMessage("กำลังโหลด...");
 
-    try {
-        equipments = await service.getAll();
-        return true;
-    } catch (error) {
-        const text = error instanceof Error ? error.message : String(error);
-        showMessage(text, true);
+    const result = await service.getAll();
+
+    if (result.error !== null || result.data === null) {
+        showMessage(result.error ?? "ไม่พบข้อมูล", true);
         return false;
     }
+
+    equipments = result.data;
+
+    return true;
 }
 
 // ---------- สร้างการ์ด ----------
 function createCard(item: Equipment): HTMLElement {
     const card = document.createElement("article");
+
     card.className = "card";
 
     const title = document.createElement("h2");
@@ -79,6 +66,7 @@ function createCard(item: Equipment): HTMLElement {
 
 function render(list: Equipment[]): void {
     const cards = list.map(createCard);
+
     grid.replaceChildren(...cards);
 }
 
@@ -88,16 +76,17 @@ function fillCategories(): void {
 
     categories.forEach((name) => {
         const option = document.createElement("option");
+
         option.value = name;
         option.textContent = name;
+
         categorySelect.append(option);
     });
 }
 
 function updateSummary(list: Equipment[]): void {
     const available = list.reduce(
-        (count, item) =>
-            item.status === "available" ? count + 1 : count,
+        (count, item) => item.status === "available" ? count + 1 : count,
         0
     );
 
@@ -130,8 +119,7 @@ function toggleStatus(id: number): void {
 
     if (!item) return;
 
-    item.status =
-        item.status === "available" ? "borrowed" : "available";
+    item.status = item.status === "available" ? "borrowed" : "available";
 
     saveStatus();
     applyFilters();
