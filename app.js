@@ -1,22 +1,33 @@
-```javascript
-// P1: ข้อมูลอุปกรณ์
-const equipments = [
-    { id: 1, name: "กล้อง Canon EOS R50", category: "กล้อง", status: "available" },
-    { id: 2, name: "ขาตั้งกล้อง", category: "กล้อง", status: "borrowed" },
-    { id: 3, name: "โปรเจกเตอร์ Epson", category: "นำเสนอ", status: "available" },
-    { id: 4, name: "ไมโครโฟนไร้สาย", category: "เสียง", status: "available" },
-    { id: 5, name: "Arduino Uno Kit", category: "อิเล็กทรอนิกส์", status: "borrowed" },
-    { id: 6, name: "โน้ตบุ๊ก", category: "คอมพิวเตอร์", status: "available" },
-    { id: 7, name: "ลำโพงบลูทูธ", category: "เสียง", status: "available" },
-    { id: 8, name: "Raspberry Pi 5", category: "อิเล็กทรอนิกส์", status: "available" }
-];
 
-console.table(equipments);
+ // ==========================================
+ // W03: Async JavaScript และ TypeScript
+ // ==========================================
 
 
-// P2: สร้างการ์ดอุปกรณ์
+// ---------- P1: โหลดข้อมูลจาก JSON ----------
+let equipments = [];
+
 const grid = document.querySelector("#card-grid");
+const searchInput = document.querySelector("#search");
+const categorySelect = document.querySelector("#category");
+const summary = document.querySelector("#summary");
 
+function showMessage(text) {
+    const message = document.createElement("p");
+    message.className = "message";
+    message.textContent = text;
+    grid.replaceChildren(message);
+}
+
+async function loadEquipments() {
+    showMessage("กำลังโหลด...");
+
+    const response = await fetch("data/equipment.json");
+    equipments = await response.json();
+}
+
+
+// ---------- P2: สร้างการ์ดอุปกรณ์ ----------
 function createCard(item) {
     const card = document.createElement("article");
     card.className = "card";
@@ -30,48 +41,54 @@ function createCard(item) {
 
     const status = document.createElement("span");
     status.className = "status " + item.status;
-    status.textContent = item.status === "available" ? "ว่าง" : "ถูกยืม";
+    status.textContent =
+        item.status === "available" ? "ว่าง" : "ถูกยืม";
 
     const button = document.createElement("button");
     button.className = "btn";
-    button.textContent = item.status === "available" ? "ยืม" : "คืน";
+    button.textContent =
+        item.status === "available" ? "ยืม" : "คืน";
 
     button.addEventListener("click", function () {
         toggleStatus(item.id);
     });
 
     card.append(title, category, status, button);
+
     return card;
 }
 
 function render(list) {
-    grid.replaceChildren(...list.map(createCard));
+    const cards = list.map(createCard);
+    grid.replaceChildren(...cards);
 }
 
 
-// P3: ระบบค้นหา
-const searchInput = document.querySelector("#search");
+// ---------- P3: ระบบค้นหา ----------
+searchInput.addEventListener("input", applyFilters);
 
 
-// P4: ระบบกรองหมวดหมู่
-const categorySelect = document.querySelector("#category");
-const summary = document.querySelector("#summary");
+// ---------- P4: กรองหมวดหมู่และนับจำนวน ----------
+function fillCategories() {
+    const categories = [
+        ...new Set(equipments.map(item => item.category))
+    ];
 
-const categories = [...new Set(equipments.map(item => item.category))];
-
-categories.forEach(function (name) {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name;
-    categorySelect.append(option);
-});
+    categories.forEach(function (name) {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        categorySelect.append(option);
+    });
+}
 
 function updateSummary(list) {
     const available = list.filter(
         item => item.status === "available"
     ).length;
 
-    summary.textContent = `ว่าง ${available} / ทั้งหมด ${list.length}`;
+    summary.textContent =
+        `ว่าง ${available} / ทั้งหมด ${list.length}`;
 }
 
 function applyFilters() {
@@ -79,8 +96,11 @@ function applyFilters() {
     const selected = categorySelect.value;
 
     const result = equipments.filter(function (item) {
-        const matchName = item.name.toLowerCase().includes(keyword);
-        const matchCategory = selected === "" || item.category === selected;
+        const matchName =
+            item.name.toLowerCase().includes(keyword);
+
+        const matchCategory =
+            selected === "" || item.category === selected;
 
         return matchName && matchCategory;
     });
@@ -89,25 +109,30 @@ function applyFilters() {
     updateSummary(result);
 }
 
+categorySelect.addEventListener("change", applyFilters);
 
-// P5: ระบบยืมและคืน
+
+// ---------- P5: ระบบยืมและคืน ----------
 const STORAGE_KEY = "equipment-status";
 
 function toggleStatus(id) {
-    const item = equipments.find(e => e.id === id);
+    const item = equipments.find(
+        equipment => equipment.id === id
+    );
 
     if (!item) return;
 
-    item.status = item.status === "available"
-        ? "borrowed"
-        : "available";
+    item.status =
+        item.status === "available"
+            ? "borrowed"
+            : "available";
 
     saveStatus();
     applyFilters();
 }
 
 
-// P6: บันทึกข้อมูล localStorage
+// ---------- บันทึกข้อมูล localStorage ----------
 function saveStatus() {
     const data = {};
 
@@ -115,7 +140,10 @@ function saveStatus() {
         data[item.id] = item.status;
     });
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(data)
+    );
 }
 
 function loadStatus() {
@@ -135,19 +163,20 @@ function loadStatus() {
             }
         });
     } catch (error) {
-        console.error("โหลดข้อมูลไม่สำเร็จ:", error);
+        console.error("โหลดสถานะไม่สำเร็จ:", error);
     }
 }
 
 
-// เริ่มต้นโปรแกรม
-if (grid && searchInput && categorySelect && summary) {
-    searchInput.addEventListener("input", applyFilters);
-    categorySelect.addEventListener("change", applyFilters);
+// ---------- เริ่มทำงาน ----------
+async function start() {
+    await loadEquipments();
 
     loadStatus();
+
+    fillCategories();
+
     applyFilters();
-} else {
-    console.error("ไม่พบ element ที่จำเป็น กรุณาตรวจสอบ index.html");
 }
-```
+
+start();
