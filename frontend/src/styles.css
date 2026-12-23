@@ -1,1 +1,248 @@
-/* You can add global styles to this file, and also import other style files */
+
+/* ---------- P1: ตั้งค่าพื้นฐาน ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #222;
+    line-height: 1.6;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* ---------- ส่วนหัวเว็บไซต์ ---------- */
+
+.site-header {
+    background-color: #1f4e79;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.site-header h1 {
+    margin: 0 0 15px;
+    font-size: 30px;
+}
+
+.site-header nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.site-header nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.site-header nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------- เนื้อหาหลัก ---------- */
+
+main {
+    padding-top: 25px;
+    padding-bottom: 40px;
+}
+
+main h2 {
+    color: #222;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+main p {
+    color: #555;
+}
+
+
+/* ---------- P3 และ P4: ช่องค้นหา ---------- */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.toolbar input,
+.toolbar select {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+}
+
+.toolbar input {
+    width: 250px;
+}
+
+.toolbar select {
+    min-width: 130px;
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+    outline: 2px solid #1f4e79;
+    border-color: #1f4e79;
+}
+
+.summary {
+    font-weight: bold;
+    color: #1f4e79;
+    font-size: 14px;
+}
+
+
+/* ---------- P2: การ์ดอุปกรณ์ ---------- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 18px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+    font-size: 20px;
+    margin: 0 0 5px;
+    color: #222;
+}
+
+.card .category {
+    color: #666;
+    margin: 5px 0 10px;
+    font-size: 15px;
+}
+
+
+/* ---------- สถานะอุปกรณ์ ---------- */
+
+.status {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status.available {
+    background-color: #d8f0df;
+    color: #267442;
+}
+
+.status.borrowed {
+    background-color: #f8dadd;
+    color: #a83242;
+}
+
+
+/* ---------- P5: ปุ่มยืมและคืน ---------- */
+
+.btn {
+    display: block;
+    margin-top: 12px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    background-color: #1f4e79;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background-color: #163a5a;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+
+/* ---------- ส่วนท้ายเว็บไซต์ ---------- */
+
+.site-footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #888;
+    margin-top: 20px;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+
+/* ---------- รองรับหน้าจอมือถือ ---------- */
+
+@media (max-width: 768px) {
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .site-header h1 {
+        font-size: 25px;
+    }
+
+    .toolbar input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-header nav {
+        gap: 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+}
+
+/* W03-P1: ข้อความสถานะ */
+.message {
+    grid-column: 1 / -1;
+    padding: 32px;
+    text-align: center;
+    color: #666;
+    background: white;
+    border: 1px dashed #c5ced8;
+    border-radius: 8px;
+}
