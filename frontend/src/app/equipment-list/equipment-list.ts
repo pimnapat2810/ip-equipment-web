@@ -1,5 +1,12 @@
 
-import { Component, signal, computed } from '@angular/core';
+import {
+  Component,
+  signal,
+  computed,
+  effect,
+  OnInit
+} from '@angular/core';
+
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import type { Equipment } from '../models/equipment';
 import { EquipmentCard } from '../equipment-card/equipment-card';
@@ -16,7 +23,7 @@ import { StatusLabelPipe } from '../status-label-pipe';
   styleUrl: './equipment-list.css',
   templateUrl: './equipment-list.html',
 })
-export class EquipmentList {
+export class EquipmentList implements OnInit {
   title = 'อุปกรณ์ทั้งหมด';
 
   currentDate = new Date();
@@ -34,6 +41,23 @@ export class EquipmentList {
   borrowCart = signal<Equipment[]>([]);
 
   cartCount = computed(() => this.borrowCart().length);
+
+  constructor() {
+    effect(() => {
+      localStorage.setItem(
+        'borrowCart',
+        JSON.stringify(this.borrowCart())
+      );
+    });
+  }
+
+  ngOnInit(): void {
+    const savedCart = localStorage.getItem('borrowCart');
+
+    if (savedCart) {
+      this.borrowCart.set(JSON.parse(savedCart));
+    }
+  }
 
   get availableCount(): number {
     return this.equipments.filter(
