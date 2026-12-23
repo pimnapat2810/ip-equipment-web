@@ -1,0 +1,17 @@
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background-color: white;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card.is-borrowed {
+  background-color: #eceff2;
+  color: #777;
+}
